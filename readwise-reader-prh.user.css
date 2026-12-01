@@ -1,15 +1,14 @@
 /* ==UserStyle==
 @name         Readwise Reader — tipografia PRH (Clearface)
 @namespace    leonardo/readwise-reader-prh
-@version      1.1.0
-@description  Texto do leitor com a tipografia da página de imprensa de The Technological Republic (Penguin Random House): ITC Clearface, preto puro sobre branco, com Fraunces como alternativa gratuita.
+@version      1.2.0
+@description  Texto do leitor com a tipografia da página de imprensa de The Technological Republic (Penguin Random House): ITC Clearface, com Fraunces como alternativa gratuita. Só tipografia; as cores ficam com o tema do Reader ou com outro estilo.
 @author       Leonardo Ítalo Lindolfo
 @license      MIT
 @homepageURL  https://github.com/angbandz/userstyles
 @updateURL    https://raw.githubusercontent.com/angbandz/userstyles/main/readwise-reader-prh.user.css
 @preprocessor less
 
-@var select modo "Preto no branco (PRH)" ["sistema:Seguir o sistema (prefers-color-scheme: light)*", "sempre:Sempre (Reader fixo no tema claro)", "nunca:Nunca (manter as cores do Reader)"]
 ==/UserStyle== */
 
 @-moz-document domain("read.readwise.io") {
@@ -91,110 +90,55 @@
     font-weight: 400;
   }
 
-  /*
-   * Preto no branco da PRH. O Readwise não pinta o texto pelo `color` do contêiner:
-   * cada parágrafo lê os tokens --reading-text-* (definidos em .document-content e,
-   * à parte, em #document-header). Por isso um `color` só no contêiner continuava cinza.
-   * Sobrescrever os tokens deixa o próprio Reader aplicar a cor em tudo que já estiliza.
-   */
-  .prh-preto-no-branco() {
-    .document-content,
-    #document-header {
-      --reading-text-title: #000000 !important;
-      --reading-text-primary: #000000 !important;
-    }
-
-    /* Só o painel de leitura fica branco; barra lateral e demais superfícies do Reader não mudam. */
-    html {
-      --content-background-color: #ffffff !important;
-    }
-
-    /* Rede de segurança para nós que não usam os tokens. */
-    #document-text-content,
-    #document-header h1 {
-      color: #000000 !important;
-    }
-
-    /*
-     * O Readwise usa antialiasing em escala de cinza (-webkit-font-smoothing: antialiased),
-     * que afina o traço e clareia o texto no macOS. `auto` devolve o traço encorpado.
-     * Fica só no tema claro: em texto claro sobre fundo escuro, o antialiasing é o melhor.
-     */
-    #document-text-content,
-    #document-header h1 {
-      -webkit-font-smoothing: auto !important;
-      -moz-osx-font-smoothing: auto !important;
-    }
-  }
-
-  & when (@modo = sistema) {
-    @media (prefers-color-scheme: light) {
-      .prh-preto-no-branco();
-    }
-  }
-
-  & when (@modo = sempre) {
-    .prh-preto-no-branco();
-  }
-
   /* Herda a fonte em tudo, menos em código. */
   #document-text-content :not(pre, code, kbd, samp, pre *, code *) {
     font-family: inherit !important;
   }
 
   /*
-   * Escala da página de imprensa da PRH (--theme_h*_font_size / --theme_body_font_size),
-   * convertida pra em relativo ao body (23px lá) em vez de px fixo, pra herdar o
-   * "tamanho de texto" que o Readwise já deixa o usuário ajustar.
+   * Escala medida na página de imprensa da PRH: corpo de 23px; o título em destaque usa
+   * Clearface Heavy a 45px e as linhas de apoio Regular a 40px, ambos com entrelinha 1.
+   * Convertida para em relativo ao corpo, para acompanhar o tamanho escolhido no menu Aa.
+   * Os h2–h6 não existem na página; seguem a mesma progressão, um degrau abaixo cada.
    */
-  #document-text-content :is(h3, h4, h5, h6) {
-    font-weight: 400 !important;
-    line-height: 1.05 !important;
+  #document-header h1 {
+    font-weight: 850 !important; /* Clearface Heavy, como o título da PRH */
+    letter-spacing: normal !important;
+  }
+
+  #document-text-content :is(h1, h2, h3, h4, h5, h6) {
     letter-spacing: normal !important;
   }
 
   #document-text-content h1 {
-    font-size: 2.9565em !important; /* 68/23 */
+    font-size: 1.7391em !important; /* 40/23 */
     font-weight: 400 !important;
-    line-height: 1 !important;
-    letter-spacing: normal !important;
+    line-height: 1.1 !important;
   }
 
   #document-text-content h2 {
-    font-size: 2.2609em !important; /* 52/23 */
+    font-size: 1.3913em !important; /* 32/23 */
     font-weight: 850 !important;
-    line-height: 1 !important;
-    letter-spacing: normal !important;
+    line-height: 1.15 !important;
   }
 
   #document-text-content h3 {
-    font-size: 1.3913em !important; /* 32/23 */
+    font-size: 1.1304em !important; /* 26/23 */
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
   }
 
-  #document-text-content h4 {
-    font-size: 0.8696em !important; /* 20/23 */
+  #document-text-content :is(h4, h5, h6) {
+    font-size: 1em !important;
+    font-weight: 700 !important;
+    line-height: inherit !important;
   }
 
-  #document-text-content h5 {
-    font-size: 0.6522em !important; /* 15/23 */
-  }
-
-  #document-text-content small {
-    font-size: 0.5217em !important; /* 12/23 */
-  }
-
-  #document-text-content figcaption {
-    font-size: 0.6522em !important; /* 15/23 */
+  #document-text-content :is(figcaption, small) {
+    font-size: 0.8em !important;
   }
 
   #document-text-content :is(strong, b) {
     font-weight: 700;
-  }
-
-  /* Links sóbrios, na cor do texto, como na PRH. Funciona no tema claro e no escuro. */
-  #document-text-content a {
-    color: inherit !important;
-    text-decoration: underline 1px;
-    text-underline-offset: 0.15em;
   }
 }
