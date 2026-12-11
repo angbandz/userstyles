@@ -7,6 +7,8 @@
 @license        MIT
 @preprocessor   default
 @var range      nyt-body-size "Tamanho do texto do chat e do compositor" [16, 14, 22, 1, "px"]
+@updateURL      https://raw.githubusercontent.com/angbandz/userstyles/main/chatgpt/chatgpt.user.css
+@homepageURL    https://github.com/angbandz/userstyles
 ==/UserStyle== */
 
 @-moz-document domain("chatgpt.com"), domain("chat.openai.com") {

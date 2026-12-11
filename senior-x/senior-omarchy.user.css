@@ -1,0 +1,800 @@
+/* ==UserStyle==
+@name           Senior X — Omarchy
+@namespace      github.com/angbandz/userstyles
+@version        2.0.1
+@description    Reestiliza a Plataforma Senior X com as paletas embutidas do Omarchy (Tokyo Night, Catppuccin, Nord, Everforest). Alterne o tema no seletor.
+@author         Leonardo Ítalo Lindolfo
+@preprocessor   stylus
+@var            select theme "Tema Omarchy" ["Tokyo Night*", "Catppuccin", "Nord", "Everforest"]
+@var            checkbox accentButtons "Botões de ação com a cor de destaque" 1
+@updateURL      https://raw.githubusercontent.com/angbandz/userstyles/main/senior-x/senior-omarchy.user.css
+@homepageURL    https://github.com/angbandz/userstyles
+@license        MIT
+==/UserStyle== */
+
+/* ---------- Paletas Omarchy (hex oficiais, branch quattro) ---------- */
+tokyo = {
+  bg: #1a1b26, bgDark: #13141c, bgDarker: #0e0e14, bgLight: #24283b,
+  sel: #292e42, muted: #414868,
+  fg: #a9b1d6, fgBright: #c0caf5, fgDim: #565f89, fgSoft: #b4bee6,
+  accent: #7aa2f7, red: #f7768e, green: #9ece6a, yellow: #e0af68
+}
+catppuccin = {
+  bg: #1e1e2e, bgDark: #161622, bgDarker: #101019, bgLight: #313244,
+  sel: #45475a, muted: #585b70,
+  fg: #cdd6f4, fgBright: #cdd6f4, fgDim: #6c7086, fgSoft: #bac2de,
+  accent: #89b4fa, red: #f38ba8, green: #a6e3a1, yellow: #f9e2af
+}
+nord = {
+  bg: #2e3440, bgDark: #222730, bgDarker: #191c23, bgLight: #3b4252,
+  sel: #434c5e, muted: #4c566a,
+  fg: #d8dee9, fgBright: #d8dee9, fgDim: #667080, fgSoft: #adb5c4,
+  accent: #81a1c1, red: #bf616a, green: #a3be8c, yellow: #ebcb8b
+}
+everforest = {
+  bg: #2d353b, bgDark: #21272c, bgDarker: #181d20, bgLight: #343f44,
+  sel: #3d484d, muted: #475258,
+  fg: #d3c6aa, fgBright: #d3c6aa, fgDim: #4f585e, fgSoft: #9da9a0,
+  accent: #7fbbb3, red: #e67e80, green: #a7c080, yellow: #dbbc7f
+}
+
+/* Resolve o tema escolhido no seletor */
+p = tokyo
+if theme == "Catppuccin"
+  p = catppuccin
+else if theme == "Nord"
+  p = nord
+else if theme == "Everforest"
+  p = everforest
+
+/* domain() cobre o shell (senior-x) e o iframe de conteúdo (tecnologia/platform) de uma vez */
+@-moz-document domain("senior.com.br") {
+
+  /* ================= SHELL ================= */
+  html, body,
+  .main-content, main.frame, .frame {
+    background-color: p.bg !important;
+    color: p.fg !important;
+  }
+
+  /* Barra lateral de ícones (65px à esquerda) */
+  .profile-side-menu,
+  .app-side-menu,
+  .context-side-menu,
+  nav.profile-side-menu,
+  nav.app-side-menu {
+    background-color: p.bgDarker !important;
+    border-right: 1px solid p.sel !important;
+  }
+
+  /* Logo canto superior esquerdo */
+  .logo-preview, .logo-full {
+    background-color: p.bgDarker !important;
+    border-right: 1px solid p.sel !important;
+    border-bottom: 1px solid p.sel !important;
+  }
+
+  /* Itens de menu */
+  app-menu-item,
+  app-menu-item .menu-item,
+  .profile-side-menu *,
+  .app-side-menu *,
+  .context-side-menu * {
+    color: p.fg !important;
+  }
+  app-menu-item:hover,
+  .menu-item:hover,
+  app-menu-item.active,
+  .menu-item.active {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+  }
+
+  /* Ícones SVG herdam a cor do texto */
+  .profile-side-menu svg,
+  .app-side-menu svg,
+  .context-side-menu svg,
+  .auxiliary-bar svg {
+    fill: p.fg !important;
+    color: p.fg !important;
+  }
+
+  /* Painéis laterais (notificações, busca, favoritos, módulos) — section.menu-apps (confirmado) */
+  section.menu-apps, section.notification-menu, app-menu-apps section {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-right: 1px solid p.sel !important;
+  }
+
+  /* Painel de perfil (section.profile-menu #303030, confirmado) */
+  section.profile-menu {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-right: 1px solid p.sel !important;
+  }
+  section.profile-header { border-color: p.sel !important; color: p.fgBright !important; }
+  section.profile-menu .clickable:hover, section.profile-menu a:hover,
+  section.profile-menu button:hover, section.profile-menu li:hover {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+  }
+
+  /* Ícone ativo na barra lateral (span.menu-item.active-menu, confirmado) */
+  span.menu-item.active-menu, span.menu-item.show-menu {
+    background-color: p.bgDark !important;
+    box-shadow: inset 3px 0 0 p.accent !important;
+  }
+  span.menu-item.active-menu *, span.menu-item.active-menu svg {
+    color: p.fgBright !important;
+    fill: p.fgBright !important;
+  }
+
+  /* Hovers do shell (confirmados): itens do painel, ícones da barra, menu de contexto, busca no menu */
+  section.menu-apps .clickable:hover, section.menu-apps .items-list-wrapper:hover,
+  section.menu-apps .items-list:hover, section.menu-apps .sub-itens:hover,
+  section.menu-apps .app-menu-level:hover, span.menu-item:hover,
+  .custom-context-menu-overlay .menu-item-link:hover {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+  }
+  .custom-context-menu-overlay { background-color: p.bgDark !important; border-color: p.sel !important; }
+  typeahead-container.dropdown-menu, .dropdown-menu {
+    background-color: p.bgDark !important;
+    border-color: p.sel !important;
+  }
+  typeahead-container.dropdown-menu .dropdown-item { color: p.fg !important; }
+  typeahead-container.dropdown-menu .dropdown-item:hover,
+  typeahead-container.dropdown-menu .dropdown-item:focus,
+  typeahead-container.dropdown-menu .dropdown-item.active {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+  }
+
+  /* Barra auxiliar direita */
+  .auxiliary-bar,
+  app-auxiliary-bar,
+  app-auxiliary-bar * {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+  }
+
+  /* Overlays / drawers / diálogos */
+  s-drawer, .s-drawer,
+  app-help-menu-modal,
+  app-notification-overlay,
+  .p-dialog, .p-dialog .p-dialog-content, .p-dialog .p-dialog-header {
+    background-color: p.bgLight !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+
+  /* Banners (navegador não suportado / cookies) */
+  sds-unsupported-browser-banner,
+  sds-cookie-banner {
+    background-color: p.bgDarker !important;
+    color: p.fg !important;
+  }
+
+  /* ================= CONTEÚDO (iframe CMS + iframe HCM analytics) =================
+     O domain() acima cobre todos os frames *.senior.com.br, incluindo o iframe
+     cross-origin de analytics (gestao-pessoas/hcm/...) que o JS não alcança,
+     mas o Stylus estiliza normalmente. */
+
+  /* Fundos de página e containers do grid */
+  .content-page, .content-page.no-header,
+  .landing-page-viewer {
+    background-color: p.bg !important;
+  }
+  .landing-page-viewer * {
+    background-color: transparent !important;
+    color: p.fg !important;
+  }
+
+  /* Blocos do grid (gridster) viram superfícies do tema */
+  gridster, gridster-item, gridster-item.ng-star-inserted,
+  app-panel, section.panel-size {
+    background-color: p.bgLight !important;
+    color: p.fg !important;
+    border: 1px solid p.sel !important;
+    box-shadow: none !important;
+  }
+
+  /* iframe de componente HCM não deve pintar branco por trás */
+  iframe.iframe-component, iframe.component { background: transparent !important; }
+
+  /* ---------- HCM: componentes SDS (Senior) e PrimeNG legado (ui-*) ---------- */
+  .header-frame, .sds-container.header-frame {
+    background-color: p.bgDarker !important;
+    border-bottom: 1px solid p.sel !important;
+  }
+  .s-panel, .s-panel-content, .tile, .s-stats-card, .s-stats-card-background,
+  .ui-widget-content, .ui-panel, .ui-panel-content,
+  .ui-accordion .ui-accordion-header, .ui-accordion .ui-accordion-header a, .ui-accordion-content,
+  .ui-tabview-panels, .ui-dialog, .ui-dialog-content, .ui-overlaypanel, .ui-menu, .ui-dropdown-panel,
+  .ui-datatable, .ui-datatable tbody td, .ui-paginator {
+    background-color: p.bgLight !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+    box-shadow: none !important;
+  }
+  .ui-panel-titlebar, .ui-widget-header, .ui-dialog-titlebar, .ui-datatable thead th {
+    background-color: p.bgDark !important;
+    color: p.fgBright !important;
+    border-color: p.sel !important;
+  }
+  .tile:hover { background-color: p.sel !important; border-color: p.accent !important; }
+  .s-button-auxiliary {
+    background-color: transparent !important;
+    color: p.fg !important;
+    border: 1px solid p.sel !important;
+  }
+  .s-button-auxiliary:hover { background-color: p.sel !important; }
+  .ui-inputtext, .ui-dropdown {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+  .summary-info-primary { color: p.fgBright !important; font-weight: 600; }
+  .summary-info-secondary { color: p.fgSoft !important; }
+
+  /* Cards / superfícies genéricas (CMS e PrimeNG) */
+  .card, .panel, .widget, article,
+  .p-card, .p-panel, .p-panel-content {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+    box-shadow: none !important;
+  }
+
+  /* ================= DESIGN SYSTEM DA PLATAFORMA (SDS + PrimeNG + Tailwind) =================
+     Seletores levantados por auditoria das telas (notifications-hub e outras). */
+
+  /* Bordas neutras claras -> borda do tema */
+  .p-panel-header, .p-card-content, .p-card, .p-panel, .p-select, p-select, .p-select-dropdown,
+  .p-paginator, .p-inputtext, .p-dropdown, .p-multiselect, .p-tabs, .p-tablist, .p-tabview-nav,
+  .p-datatable th, .p-datatable td, .p-datatable-thead > tr > th, .p-datatable-tbody > tr > td {
+    border-color: p.sel !important;
+  }
+
+  /* Superfícies claras */
+  .p-datatable-thead, .p-datatable-thead > tr, .p-datatable-thead > tr > th,
+  .p-paginator, .p-paginator .p-paginator-page, .p-paginator button,
+  .p-paginator-first, .p-paginator-prev, .p-paginator-next, .p-paginator-last,
+  .p-select, p-select, .p-select-dropdown, .p-select-label,
+  .p-select-overlay, .p-select-list-container, .p-multiselect-overlay, .p-menu, .p-tieredmenu,
+  .p-datepicker, .p-datepicker-panel, .p-calendar-panel, .p-overlay, .p-popover, .p-tooltip-text {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+  }
+  .p-paginator .p-paginator-page.p-paginator-page-selected,
+  .p-paginator .p-highlight {
+    background-color: p.accent !important;
+    color: p.bgDarker !important;
+  }
+  .p-paginator .p-disabled { opacity: .45 !important; }
+  button.trigger-icon { background-color: transparent !important; color: p.fg !important; }
+
+  /* Texto dos botões SDS herda a cor do botão (a regra global de span deixava 2,5:1) */
+  .s-button-text, s-button button span, button.s-button span, .p-button span, .p-button-label {
+    color: inherit !important;
+  }
+
+  /* Prioridades de botão SDS (s-button-priority-*) e botões de texto ui-* */
+  button.s-button-priority-primary, .ui-button.ui-button-text-only, .ui-button.ui-button-text-icon-left,
+  .ui-button.ui-button-text-icon-right {
+    background-color: p.accent !important;
+    border-color: p.accent !important;
+    color: p.bgDarker !important;
+  }
+  button.s-button-priority-secondary, button.s-button-priority-default {
+    background-color: p.sel !important;
+    border: 1px solid p.muted !important;
+    color: p.fgBright !important;
+  }
+  button.s-button-priority-link { background-color: transparent !important; color: p.accent !important; }
+  button.s-button-priority-primary:hover, .ui-button.ui-button-text-only:hover { filter: brightness(1.1); }
+  button.s-button-priority-secondary:hover, button.s-button-priority-default:hover { background-color: p.muted !important; }
+  button[class*="s-button-priority"]:disabled, .ui-button.ui-state-disabled { opacity: .5 !important; }
+
+  /* Toasts (p-toast) e growl legado: superfície do tema + faixa na cor da severidade */
+  .p-toast-message, .ui-growl-message, .ui-toast-message {
+    background-color: p.bgLight !important;
+    color: p.fgBright !important;
+    border: 1px solid p.sel !important;
+    border-left-width: 4px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35) !important;
+  }
+  .p-toast-message *, .ui-growl-message *, .ui-toast-message * { color: inherit !important; }
+  .p-toast-summary, .ui-toast-summary, .ui-growl-title { color: p.fgBright !important; font-weight: 600; }
+  .p-toast-detail, .ui-toast-detail { color: p.fg !important; }
+  .p-toast-message-error, .ui-growl-message-error, .ui-toast-message-error { border-left-color: p.red !important; }
+  .p-toast-message-warn, .ui-growl-message-warn, .ui-toast-message-warn { border-left-color: p.yellow !important; }
+  .p-toast-message-success, .ui-growl-message-success, .ui-toast-message-success { border-left-color: p.green !important; }
+  .p-toast-message-info, .ui-growl-message-info, .ui-toast-message-info { border-left-color: p.accent !important; }
+  .p-toast-message-error .p-toast-message-icon { color: p.red !important; }
+  .p-toast-message-warn .p-toast-message-icon { color: p.yellow !important; }
+  .p-toast-message-success .p-toast-message-icon { color: p.green !important; }
+  .p-toast-message-info .p-toast-message-icon { color: p.accent !important; }
+
+  /* Botão do calendário (p-datepicker-dropdown) */
+  button.p-datepicker-dropdown, .p-datepicker-dropdown {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+
+  /* Campos com regra !important do app (body .p-autocomplete-input {#fff !important}) */
+  html body .p-autocomplete-input, html body .p-autocomplete-input-multiple, html body .p-inputtext {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+
+  /* Mensagens inline (p-message / ui-messages): superfície + faixa de severidade */
+  .p-message, .ui-messages, .ui-message {
+    background-color: p.bgLight !important;
+    color: p.fgBright !important;
+    border: 1px solid p.sel !important;
+    border-left: 4px solid p.accent !important;
+  }
+  .p-message *, .ui-messages *, .ui-message * { color: inherit !important; }
+  .p-message-warn, .ui-messages-warn { border-left-color: p.yellow !important; }
+  .p-message-error, .ui-messages-error { border-left-color: p.red !important; }
+  .p-message-success, .ui-messages-success { border-left-color: p.green !important; }
+
+  /* Complementos de campo (lupa, R$) */
+  .p-inputgroupaddon, p-inputgroup-addon, .ui-inputgroup-addon {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+
+  /* Linhas divisórias neutras */
+  .p-tablist-tab-list, .ui-accordion-content-wrapper, .ui-accordion-content, div.header, hr {
+    border-color: p.sel !important;
+  }
+  .summary-header { background-color: p.bgDark !important; border-color: p.sel !important; }
+
+  /* Checkbox PrimeNG */
+  .p-checkbox-box { background-color: p.bgDark !important; border-color: p.muted !important; }
+  .p-checkbox-checked .p-checkbox-box, .p-checkbox.p-highlight .p-checkbox-box {
+    background-color: p.accent !important;
+    border-color: p.accent !important;
+  }
+  .p-checkbox-checked .p-checkbox-icon { color: p.bgDarker !important; }
+
+  /* Interruptor legado (ui-inputswitch) */
+  .ui-inputswitch-slider { background-color: p.muted !important; }
+  .ui-inputswitch-checked .ui-inputswitch-slider { background-color: p.accent !important; }
+  .ui-inputswitch-slider::before { background-color: p.fgBright !important; }
+
+  /* Atalhos em card (s-card .card, ex.: "Novidades" no Senior Flow) */
+  s-card .card { background-color: p.sel !important; border: 1px solid p.muted !important; }
+  s-card .card * { color: p.fgBright !important; }
+
+  /* Utilitários Tailwind estáticos de fundo claro e bordas neutras (Localização e outros) */
+  .bg-white, .bg-grayscale-0, .bg-grayscale-5, .bg-grayscale-10, .bg-grayscale-20 {
+    background-color: p.bgLight !important;
+  }
+  [class*="border-[#d"], [class*="border-[#e"], [class*="border-[#c"], [class*="border-[#f"],
+  [class*="border-grayscale"],
+  :is(.border, .border-b, .border-t, .border-l, .border-r, .border-y, .border-x):not([class*="border-red"]):not([class*="border-green"]):not([class*="border-yellow"]):not([class*="border-blue"]):not([class*="border-primary"]):not([class*="border-danger"]):not([class*="border-success"]):not([class*="border-warning"]) {
+    border-color: p.sel !important;
+  }
+
+  /* Hover / foco / seleção — famílias PrimeNG e SDS encontradas nas folhas de estilo */
+  .p-datatable .p-datatable-tbody > tr:hover > td,
+  .p-datatable .p-datatable-tbody > tr:focus > td,
+  .p-datatable tbody > tr.sds-expanded-row > td,
+  .p-datatable tbody > tr.sds-expanded-row:hover > td,
+  .sds-datalist .ui-table .ui-table-tbody tr:not(.ui-state-highlight):hover,
+  .p-select-option:hover, .p-select-list .p-select-option:hover,
+  .p-multiselect-option:hover, .p-multiselect-chip:hover,
+  .p-listbox-option:not(.p-listbox-option-selected):hover,
+  .p-menu .p-menuitem:hover, .p-tieredmenu-item:hover,
+  .p-tree-node-content:not(.p-highlight):hover,
+  .p-togglebutton:hover:not(.p-togglebutton-checked),
+  .p-button.p-button-default:hover, .p-button.p-button-default:focus,
+  .p-button.p-button-default:active:not(:disabled),
+  .p-splitbutton-button:not(:disabled):hover, .p-splitbutton-dropdown:not(:disabled):hover,
+  .p-picklist-controls button:hover, .p-inputnumber-button:hover:not(:disabled),
+  .p-autocomplete-chip:hover, .p-chip-token:hover,
+  .p-datepicker-panel td:hover, .p-calendar-panel td:hover,
+  .p-datepicker-month:hover, .p-datepicker-year:hover,
+  .p-select:hover .p-select-dropdown, p-dropdown.p-dropdown:hover .p-select-dropdown,
+  .aux-secondary:hover,
+  .ui-listbox-item:hover, .ui-multiselectlistbox-item:hover, .ui-orderlist-item:hover,
+  .ui-buttonset .ui-button:hover, .ui-inplace-display:hover,
+  .ui-tabmenu .ui-tabmenu-nav li a:hover, .ui-tabmenu .ui-tabmenu-nav li a:focus {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+  }
+  .p-datatable .p-datatable-thead > tr > th:focus { background-color: p.bgDarker !important; }
+
+  /* Estados selecionados */
+  .p-togglebutton-checked, .p-togglebutton.p-highlight,
+  .p-listbox-option-selected, .p-highlight, .ui-state-highlight,
+  .sds-datalist .ui-table .ui-table-tbody > .ui-state-highlight {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+    box-shadow: inset 3px 0 0 p.accent !important;
+  }
+
+  /* Cabeçalho de tabela rolável: o app usa body .p-datatable-scrollable-table .p-datatable-thead {#fff !important} */
+  html body .p-datatable-scrollable-table .p-datatable-thead,
+  html body .p-datatable .p-datatable-thead {
+    background-color: p.bgDarker !important;
+  }
+
+  /* Interruptores Ligado/Desligado (input:checked + .slider) e slider PrimeNG */
+  .slider, span.slider[class*="bg-grayscale"] { background-color: p.muted !important; }
+  input:checked + .slider { background-color: p.accent !important; }
+  .slider::before { background-color: p.fgBright !important; }
+  .p-slider { background-color: p.sel !important; }
+  .p-slider .p-slider-range { background-color: p.accent !important; }
+  .p-slider-handle { background-color: p.fgBright !important; border-color: p.accent !important; }
+
+  /* Utilitários Tailwind de fundo claro em hover/foco (ex.: hover:bg-grayscale-10, hover:bg-[#f0f0f8]) */
+  [class*="hover:bg-grayscale"]:hover, [class*="hover:bg-[#"]:hover, [class*="hover:bg-white"]:hover,
+  [class*="hover:bg-hippie-blue"]:hover, [class*="hover:bg-gray"]:hover {
+    background-color: p.sel !important;
+  }
+  [class*="focus:bg-grayscale"]:focus, [class*="focus-within:bg-grayscale"]:focus-within {
+    background-color: p.sel !important;
+  }
+  .group:hover [class*="group-hover:bg-"] { background-color: p.sel !important; }
+
+  /* ================= PrimeNG legado (ui-*) — apps hcm-pontomobile e similares =================
+     Seletores levantados por auditoria de /hcm-pontomobile (Marcação de ponto > Configurações). */
+
+  /* Cabeçalho do app (div.sds-container.header, branco com h1.title claro) */
+  .sds-container.header, div.sds-container.header {
+    background-color: p.bgDarker !important;
+    border-bottom: 1px solid p.sel !important;
+  }
+  .sds-container.header h1.title, .sds-container.header .title { color: p.fgBright !important; }
+
+  /* Superfícies padrão de componentes */
+  .ui-state-default:not(.ui-button), .ui-radiobutton-box, .ui-chkbox-box, .ui-dropdown-trigger, .ui-multiselect-trigger,
+  button.button-addon, .button-addon.ui-button,
+  .ui-paginator, .ui-paginator .ui-paginator-element,
+  .ui-dropdown, .ui-dropdown-panel, .ui-multiselect, .ui-multiselect-panel, .ui-autocomplete-panel,
+  .ui-datepicker, .ui-calendar .ui-button, .ui-spinner-button, .ui-tieredmenu, .ui-menu,
+  .ui-table .ui-table-thead > tr > th, .ui-datatable thead th, .ui-table .ui-table-tbody > tr > td,
+  .ui-datatable tbody > tr > td, .ui-table .ui-table-tfoot > tr > td {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+  .ui-table .ui-table-thead > tr > th, .ui-datatable thead th { background-color: p.bgDarker !important; color: p.fgBright !important; }
+
+  /* Ativos / marcados */
+  .ui-radiobutton-box.ui-state-active, .ui-chkbox-box.ui-state-active,
+  .ui-paginator .ui-paginator-page.ui-state-active,
+  .ui-datepicker table td a.ui-state-highlight, .ui-datepicker table td a.ui-state-active {
+    background-color: p.accent !important;
+    border-color: p.accent !important;
+    color: p.bgDarker !important;
+  }
+  .ui-radiobutton-icon, .ui-chkbox-icon { color: p.bgDarker !important; }
+
+  /* Textos internos de botões herdam a cor do botão */
+  .ui-button-text, .ui-button .ui-clickable, .ui-paginator-element { color: inherit !important; }
+
+  /* Badge REP-P (fundo verde claro semântico): texto escuro */
+  .configuration-feature-header-badge { color: p.bgDarker !important; }
+
+  /* Hover / foco / seleção (98 regras ui-* com fundo claro) */
+  .ui-listbox .ui-listbox-item:hover, .ui-multiselectlistbox-item:hover,
+  .ui-slider .ui-slider-handle:hover, .ui-buttonset .ui-button:hover, .ui-buttonset .ui-button:focus,
+  .ui-inplace .ui-inplace-display:hover, .ui-orderlist-item:hover,
+  .ui-treenode-content:hover, .ui-treenode-label:hover,
+  .ui-menu .ui-menu-list .ui-widget-header:hover, .ui-panelmenu .ui-panelmenu-header:hover,
+  .ui-panelmenu .ui-menuitem-link:hover, .ui-accordion .ui-accordion-header:hover,
+  .ui-autocomplete .ui-autocomplete-dropdown.ui-button:hover, .ui-autocomplete .ui-autocomplete-dropdown.ui-button:focus,
+  .ui-button.ui-button-default:hover, .ui-button.ui-button-default:focus, .ui-button.ui-button-default:active,
+  .ui-calendar .ui-button:hover, .ui-calendar .ui-calendar-button:hover, .ui-calendar .ui-calendar-button:focus,
+  .ui-datepicker table td a:hover, .ui-datepicker-monthpicker .ui-monthpicker-month:hover,
+  .ui-chkbox .ui-chkbox-box:hover, .ui-radiobutton .ui-radiobutton-box:hover,
+  .ui-datatable tbody > tr:hover > td, .ui-datatable thead th.ui-sortable-column:hover, .ui-datatable thead th:focus,
+  .ui-dropdown.ui-state-focus .ui-dropdown-trigger, .ui-dropdown:hover .ui-dropdown-trigger,
+  .ui-fieldset-toggleable .ui-fieldset-legend > a:hover,
+  .ui-autocomplete-panel li.ui-autocomplete-list-item:hover, .ui-dropdown-panel li.ui-dropdown-item:hover,
+  .ui-tieredmenu li.ui-menuitem:hover,
+  .ui-multiselect:hover .ui-multiselect-trigger, .ui-multiselect .ui-multiselect-trigger:hover,
+  .ui-multiselect-panel .ui-multiselect-item:hover,
+  .ui-paginator .ui-paginator-first:hover, .ui-paginator .ui-paginator-last:hover,
+  .ui-paginator .ui-paginator-next:hover, .ui-paginator .ui-paginator-prev:hover,
+  .ui-paginator .ui-paginator-pages .ui-paginator-page:hover,
+  .ui-picklist .ui-picklist-item:hover, .ui-scrollpanel:hover .ui-scrollpanel-bar,
+  .sds-datalist .ui-table .ui-table-tbody tr:hover,
+  .ui-spinner .ui-spinner-button:hover, .ui-spinner .ui-spinner-button:active,
+  .ui-splitbutton .ui-button:hover, .ui-splitbutton .ui-button:focus, .ui-splitbutton .ui-button:active,
+  .ui-steps .ui-steps-item .ui-steps-number:hover,
+  .ui-tabmenu .ui-tabmenu-nav li:focus, .ui-tabview .ui-tabview-nav li:focus,
+  .ui-tabmenu .ui-tabmenu-navscroller-btn, .ui-tabview .ui-tabview-navscroller-btn,
+  .ui-table .ui-table-tbody > tr:focus > td, .ui-table .ui-table-tbody > tr:hover > td,
+  .ui-table .ui-table-thead > tr > th:focus,
+  .ui-table tbody > tr.sds-expanded-row > td, .ui-table tbody > tr.sds-expanded-row:hover > td,
+  .sds-token:hover, .ui-autocomplete-token:hover, .ui-chips-token:hover {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+  }
+  .ui-accordion .ui-accordion-header.ui-state-active,
+  .ui-datatable thead th.ui-state-active,
+  .ui-autocomplete .ui-autocomplete-items .ui-state-highlight,
+  .ui-multiselect-panel .ui-multiselect-item.ui-state-highlight,
+  .ui-table .ui-table-tbody > tr.ui-state-highlight > td,
+  .ui-selectbutton.ui-buttonset .ui-button.ui-state-active {
+    background-color: p.sel !important;
+    color: p.fgBright !important;
+    box-shadow: inset 3px 0 0 p.accent !important;
+  }
+
+  /* ================= COMPONENTES COMUNS ================= */
+  h1, h2, h3, h4, h5, h6, p, span, label {
+    color: p.fg !important;
+  }
+  a { color: p.accent !important; }
+  a:hover { color: p.fgBright !important; }
+
+  /* Formulários */
+  input, textarea, select,
+  .p-inputtext, .p-dropdown, .p-multiselect {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border: 1px solid p.sel !important;
+  }
+  input::placeholder, textarea::placeholder { color: p.fgDim !important; }
+  input:focus, textarea:focus, select:focus, .p-inputtext:focus {
+    border-color: p.accent !important;
+    box-shadow: 0 0 0 2px rgba(p.accent, 0.35) !important;
+    outline: none !important;
+  }
+
+  /* Botões */
+  button, .s-button, s-button button, .p-button {
+    color: p.fgBright !important;
+    border-color: p.sel !important;
+  }
+  if accentButtons {
+    .s-button.primary, s-button.primary button,
+    .p-button:not(.p-button-secondary):not(.p-button-text),
+    button[type="submit"] {
+      background-color: p.accent !important;
+      border-color: p.accent !important;
+      color: p.bgDarker !important;
+    }
+  }
+
+  /* Tabelas */
+  table, .p-datatable { background-color: p.bgLight !important; }
+  th, .p-datatable-thead > tr > th {
+    background-color: p.bgDark !important;
+    color: p.fgBright !important;
+    border-color: p.sel !important;
+  }
+  td, .p-datatable-tbody > tr > td {
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+  .p-datatable-tbody > tr:hover > td { background-color: p.sel !important; }
+
+  /* Scrollbars */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: p.bgDark !important; }
+  ::-webkit-scrollbar-thumb {
+    background: p.muted !important;
+    border-radius: 6px;
+    border: 2px solid p.bgDark;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: p.accent !important; }
+
+  /* Seleção de texto */
+  ::selection { background: p.sel !important; color: p.fgBright !important; }
+}
+
+/* ============ HCM legado (hcm.senior.com.br) — AngularJS + Bootstrap 3/Metronic ============
+   Bloco isolado neste host para que seletores genéricos não afetem o restante da plataforma.
+   Usado pela tela "Meus demonstrativos de pagamento". */
+@-moz-document domain("hcm.senior.com.br") {
+
+  html, body, .page-container, .page-content, .page-content-wrapper, .container, .container-fluid {
+    background-color: p.bg !important;
+  }
+
+  /* Base: containers sem fundo próprio -> herdam o fundo do tema.
+     :where() = especificidade zero, então as regras de classe abaixo continuam vencendo.
+     Usa * para pegar também componentes com tag própria; exclui mídia, ícones,
+     botões, campos, tabela e classes de cor/logo/foto. */
+  :where(body *:not(img):not(svg):not(path):not(g):not(circle):not(rect):not(line):not(polyline):not(polygon):not(text):not(tspan):not(i):not(span):not(a):not(button):not(input):not(select):not(textarea):not(option):not(label):not(table):not(thead):not(tbody):not(tfoot):not(tr):not(td):not(th):not(canvas):not(video):not(picture):not(iframe):not(strong):not(b):not(em):not(small):not(br):not(hr):not([class*="bg-"]):not([class*="label"]):not([class*="badge"]):not([class*="alert"]):not([class*="progress"]):not([class*="avatar"]):not([class*="img"]):not([class*="logo"]):not([class*="photo"]):not([class*="pic"]):not([class*="btn"]):not([class*="icon"]):not([class*="highcharts"])) {
+    background-color: transparent !important;
+    background-image: none !important;
+    border-color: p.sel !important;
+  }
+
+
+  /* Títulos de card Metronic (.caption etc.) */
+  .caption, .caption-subject, .portlet-title, .panel-title,
+  [class*="title"]:not([class*="btn"]) {
+    color: p.fgBright !important;
+  }
+
+  /* Botões de cor Metronic (.btn.blue, .btn.green...) e primários: fundo de destaque + texto escuro */
+  .btn.btn.blue, .btn.btn.btn-primary, .btn.btn.btn-info, .btn.btn[class*="blue"], .btn.btn[class*="primary"] {
+    background-color: p.accent !important;
+    border-color: p.accent !important;
+    color: p.bgDarker !important;
+    font-weight: 600;
+  }
+  .btn.btn.blue:hover, .btn.btn.btn-primary:hover, .btn.btn[class*="blue"]:hover {
+    background-color: p.fgBright !important;
+    border-color: p.fgBright !important;
+  }
+
+  /* Seletores confirmados por inspeção (rota #/profile/wage) */
+  div#analyticsHeaderPanel.analytics-header,
+  headerpanel #analyticsHeaderPanel {
+    background-color: p.bgDarker !important;
+    background-image: none !important;
+    border-bottom: 1px solid p.sel !important;
+    box-shadow: none !important;
+  }
+  #analyticsHeaderPanel .analytics-header-content { color: p.fg !important; }
+  span.text-brand-primary.text-brand-primary,
+  .text-brand-primary.text-brand-primary {
+    color: p.fgBright !important;
+  }
+
+  /* Botões: span/ícone internos herdam a cor do botão
+     (a regra global de span deixava texto claro sobre o fundo de destaque) */
+  .btn.btn span, .btn.btn i, .btn.btn .fa {
+    color: inherit !important;
+  }
+
+  /* Barra superior "Gestão de pessoas" */
+  .page-header, .page-header-top, .page-header-menu, .page-bar, .page-head,
+  .navbar, .navbar-default, header, .header,
+  [class*="page-header"], [class*="top-bar"], [class*="topbar"] {
+    background-color: p.bgDarker !important;
+    border-color: p.sel !important;
+    box-shadow: none !important;
+  }
+
+  /* Cards: perfil, card principal, itens do acordeão */
+  .portlet, .portlet.light, .portlet-body, .portlet-title,
+  .panel, .panel-default, .panel-body, .panel-heading, .panel-collapse, .panel-footer,
+  .well, .thumbnail, .list-group-item, .tab-content, .tab-pane,
+  .profile-sidebar, .profile-sidebar-portlet, .profile-content,
+  [class*="profile-card"], [class*="card-body"] {
+    background-color: p.bgLight !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+    box-shadow: none !important;
+  }
+  .panel-heading, .portlet-title { background-color: p.bgDark !important; }
+  hr { border-color: p.sel !important; }
+
+  /* Abas Rubricas / Gráfico */
+  .nav-tabs { border-bottom-color: p.sel !important; }
+  .nav-tabs > li > a { color: p.fgSoft !important; background: transparent !important; border-color: transparent !important; }
+  .nav-tabs > li.active > a, .nav-tabs > li.active > a:hover, .nav-tabs > li.active > a:focus {
+    color: p.accent !important;
+    background-color: transparent !important;
+    border-color: transparent transparent p.accent !important;
+  }
+  .nav-tabs > li > a:hover { background-color: p.sel !important; }
+
+  /* Tabela de rubricas: listras com contraste nos dois sentidos */
+  .table, .table > tbody > tr > td, .table > tfoot > tr > td {
+    background-color: p.bgLight !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+  .table-striped > tbody > tr:nth-of-type(odd) > td,
+  .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: p.bgDark !important;
+  }
+  .table > thead > tr > th {
+    background-color: p.bgDarker !important;
+    color: p.fgBright !important;
+    border-color: p.sel !important;
+  }
+  .table-hover > tbody > tr:hover > td { background-color: p.sel !important; }
+  .table > tfoot > tr > td, .table tr.total > td, .table tr[class*="total"] > td {
+    background-color: p.bgDarker !important;
+    color: p.fgBright !important;
+    font-weight: 600;
+  }
+
+  /* Valores em destaque (Depósito bancário, datas, conta...) */
+  strong, b, .bold, .font-bold { color: p.fgBright !important; }
+  .text-muted, small, .help-block { color: p.fgSoft !important; }
+
+  /* Botões Bootstrap */
+  .btn:not(.btn-primary):not(.btn-info):not(.btn-success):not(.btn-danger):not(.btn-warning):not(.blue):not(.green):not(.red):not(.yellow):not(.purple),
+  .btn.disabled, .btn[disabled],
+  .btn-default, .btn-default.disabled, .btn-default[disabled] {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+  .btn:not(.btn-primary):not(.btn-info):not(.btn-success):not(.btn-danger):not(.btn-warning):hover,
+  .btn-default:hover { background-color: p.sel !important; }
+  .btn.disabled, .btn[disabled] { opacity: .6 !important; }
+  .btn-primary, .btn-info {
+    background-color: p.accent !important;
+    border-color: p.accent !important;
+    color: p.bgDarker !important;
+  }
+
+  /* Dropdowns e campos */
+  .dropdown-menu { background-color: p.bgLight !important; border-color: p.sel !important; }
+  .dropdown-menu > li > a { color: p.fg !important; }
+  .dropdown-menu > li > a:hover { background-color: p.sel !important; }
+  .form-control, .input-group-addon {
+    background-color: p.bgDark !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+}
+
+/* ============ ERPX — Qualificação de fornecedores (/gestao-empresarial/) ============
+   Classes confirmadas por auditoria: Fornecedores, Dashboard, Parâmetros, Qualificações. */
+@-moz-document url-prefix("https://platform.senior.com.br/gestao-empresarial/") {
+  header.app-header { background-color: p.bgDarker !important; border-color: p.sel !important; }
+  .app-title { color: p.fgBright !important; }
+  .breadcrumb-text { background-color: p.sel !important; color: p.fgBright !important; }
+  nav.tab-nav { border-color: p.sel !important; }
+
+  .filters-panel, .results-panel, .kpi-card, .chart-card, .save-all-panel, .params-card {
+    background-color: p.bgLight !important;
+    border-color: p.sel !important;
+    box-shadow: none !important;
+  }
+  .filters-body, .filters-header, .results-header, .chart-header {
+    background-color: transparent !important;
+    border-color: p.sel !important;
+  }
+  .card-header { background-color: p.bgDark !important; border-color: p.sel !important; }
+  .results-panel tbody > tr, .results-panel tbody > tr > td {
+    background-color: p.bgLight !important;
+    color: p.fg !important;
+    border-color: p.sel !important;
+  }
+  .results-panel tbody > tr:hover > td { background-color: p.sel !important; }
+  .kpi-value, .save-all-title { color: p.fgBright !important; }
+  .kpi-label, .save-all-description { color: p.fgSoft !important; }
+
+  /* Reserva para cards/painéis com nomes novos neste app (zero especificidade; ícones e badges de fora) */
+  :where([class$="-card"]:not([class*="icon"]):not([class*="badge"])),
+  :where([class*="-card "]:not([class*="icon"]):not([class*="badge"])),
+  :where([class$="-panel"]:not([class*="icon"]):not([class*="badge"])),
+  :where([class*="-panel "]:not([class*="icon"]):not([class*="badge"])) {
+    background-color: p.bgLight !important;
+    border-color: p.sel !important;
+  }
+}
+
+/* ============ Launcher (/launcher-frontend/) — Bootstrap/Metronic (confirmado por auditoria) ============ */
+@-moz-document url-prefix("https://platform.senior.com.br/launcher-frontend/") {
+  .page-breadcrumb, .breadcrumb { background-color: p.bgDark !important; color: p.fg !important; }
+  .page-breadcrumb .active, .breadcrumb .active { color: p.fgBright !important; }
+  .portlet, .portlet.light, .portlet.bordered {
+    background-color: p.bgLight !important;
+    border: 1px solid p.sel !important;
+    color: p.fg !important;
+  }
+  .portlet-title, .portlet-body { background-color: transparent !important; border-color: p.sel !important; }
+  .alert {
+    background-color: p.bgLight !important;
+    border: 1px solid p.sel !important;
+    border-left: 4px solid p.accent !important;
+    color: p.fgBright !important;
+  }
+  .alert * { color: inherit !important; }
+  .alert-warning { border-left-color: p.yellow !important; }
+  .alert-danger { border-left-color: p.red !important; }
+  .alert-success { border-left-color: p.green !important; }
+}
+
